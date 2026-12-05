@@ -6,6 +6,20 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
+## Why
+
+Digitizing paper is usually slow and error-prone: someone takes a photo, crops it by hand, finds out later that it was blurry, and retypes what the OCR got wrong. fast-scan targets three outcomes:
+
+1. **No retakes discovered too late:** the quality check says *at capture time* what is wrong (blur, glare, a hand in the frame).
+2. **No manual cropping or rotating:** the page comes out flat, upright and clean.
+3. **Fits into any workflow:** the same engine works as a library, a CLI, an HTTP API or an AI-assistant tool (MCP).
+
+### Design principles
+
+- **Never guess silently.** When orientation or quality is uncertain, the result says "needs review" instead of applying a wrong fix.
+- **Private by default.** Nothing is stored; the vision-LLM backend is opt-in and can run fully local.
+- **Works on modest hardware.** CPU-only engines first; heavy models are optional extras.
+
 ## Features
 
 - **Page detection & perspective correction:** finds the sheet in a photo and flattens it.
@@ -131,6 +145,8 @@ All settings are environment variables (see [`.env.example`](.env.example)):
 | `FASTSCAN_JPEG_QUALITY` | `90` | Output JPEG quality |
 
 ## Roadmap
+
+Planned work is tracked as [issues](https://github.com/edjan11/fast-scan/issues), each written as a user story with acceptance criteria:
 
 - [ ] Web capture page (phone camera → API) using `AutoCapture`
 - [ ] Two-page spread splitting (open books)
